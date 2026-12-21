@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>摸鱼机台</title>
+<link rel="stylesheet" href="css/cabinet.css">
+  <link rel="stylesheet" href="css/day-mode.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23071018'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='58' fill='%2349d4ff'%3E♠%3C/text%3E%3C/svg%3E">
+</head>
+<body class="skin-neon">
+<div class="boot-splash" id="bootSplash" aria-hidden="true">
+  <div class="boot-inner">
+    <div class="boot-lamp"></div>
+    <div class="boot-title">摸鱼机台</div>
+    <div class="boot-sub">POWER ON</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+</div>
+<div class="ach-toast" id="achToast" hidden></div>
+<div class="opening-coin" id="openingCoin" hidden>
+  <div class="opening-coin-line" id="openingCoinLine">你觉得你运气很好？</div>
+  <div class="opening-coin-stage">
+    <div class="opening-coin-shadow" id="openingCoinShadow"></div>
+    <div class="opening-coin-toss" id="openingCoinToss" role="button" tabindex="0" aria-label="抛硬币">
+      <div class="opening-coin-flip" id="openingCoinFlip">
+        <div class="opening-coin-edge" aria-hidden="true"></div>
+        <div class="opening-coin-face heads">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <radialGradient id="headsSoft" cx="40%" cy="34%" r="72%">
+                <stop offset="0%" stop-color="#a6e655"/>
+                <stop offset="58%" stop-color="#7dcc32"/>
+                <stop offset="100%" stop-color="#5aa322"/>
+              </radialGradient>
+            </defs>
+            <circle cx="120" cy="124" r="112" fill="#102008" opacity=".28"/>
+            <circle cx="120" cy="120" r="112" fill="url(#headsSoft)"/>
+            <circle cx="120" cy="120" r="104" fill="none" stroke="#6fbf2c" stroke-width="7" opacity=".35"/>
+            <image href="sprites/opening-cloud.png" x="46" y="76" width="148" height="100" preserveAspectRatio="xMidYMid meet"/>
+          </svg>
+        </div>
+        <div class="opening-coin-face tails">
+          <svg viewBox="0 0 240 240" aria-hidden="true">
+            <defs>
+              <radialGradient id="tailsSoft" cx="40%" cy="34%" r="72%">
+                <stop offset="0%" stop-color="#ef6a5e"/>
+                <stop offset="58%" stop-color="#d84a40"/>
+                <stop offset="100%" stop-color="#b4332e"/>
+              </radialGradient>
+            </defs>
+            <circle cx="120" cy="124" r="112" fill="#2a0808" opacity=".28"/>
+            <circle cx="120" cy="120" r="112" fill="url(#tailsSoft)"/>
+            <circle cx="120" cy="120" r="104" fill="none" stroke="#c7433b" stroke-width="7" opacity=".35"/>
+            <rect x="42" y="58" width="70" height="24" rx="12" fill="#3d3644"/>
+            <rect x="128" y="58" width="70" height="24" rx="12" fill="#3d3644"/>
+            <circle cx="80" cy="122" r="36" fill="#f8f5f3"/>
+            <circle cx="160" cy="122" r="36" fill="#f8f5f3"/>
+            <g stroke="#4c4652" stroke-width="8" stroke-linecap="round">
+              <path d="M68 110 L92 134"/>
+              <path d="M92 110 L68 134"/>
+              <path d="M148 110 L172 134"/>
+              <path d="M172 110 L148 134"/>
+            </g>
+            <rect x="106" y="142" width="28" height="18" rx="9" fill="#f4aaa6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="opening-coin-result" id="openingCoinResult"></div>
+  <div class="opening-coin-skip" id="openingCoinSkip" role="button" tabindex="0">
+    <span id="openingCoinSkipText">不敢抛？那就从这边溜进去</span>
+    <svg class="opening-coin-skip-arrow" viewBox="0 0 120 36" aria-hidden="true">
+      <path d="M4 18 H92" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M78 6 L112 18 L78 30" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="opening-coin-hint" id="openingCoinHint" hidden>硬币已经替你关了游戏。重新打开，再问它一次。</div>
+</div>
+<div class="lobby" id="lobby" aria-label="摸鱼大厅">
+  <div class="lobby-sky"></div>
+  <div class="lobby-tickets">点券 <strong id="lobbyTickets">0</strong></div>
+  <div class="lobby-ground" id="lobbyGround">
+    <div class="lobby-decor" aria-hidden="true">
+      <span class="bush b1">🌿</span>
+      <span class="bush b2">🍀</span>
+      <span class="flower f1">🌸</span>
+      <span class="flower f2">🌼</span>
+      <span class="flower f3">🌷</span>
+      <span class="plant p1 drawn-pot" aria-hidden="true"></span>
+      <span class="plant p2">🌵</span>
+      <span class="chip-litter c1 drawn-coin" aria-hidden="true"></span>
+      <span class="chip-litter c2">💰</span>
+      <span class="bush b3">🌳</span>
+      <span class="bush b4">🌲</span>
+      <span class="bush b5">🌿</span>
+      <span class="flower f4">🌻</span>
+      <span class="flower f5">🌺</span>
+      <span class="flower f6">🌸</span>
+      <span class="plant p3 drawn-pot" aria-hidden="true"></span>
+      <span class="plant p4">🍄</span>
+      <span class="chip-litter c3">🎲</span>
+      <span class="path-stone s1"></span>
+      <span class="path-stone s2"></span>
+      <span class="path-stone s3"></span>
+      <span class="path-stone s4"></span>
+      <span class="signboard">今日特供：运气</span>
+      <span class="signboard sign2">小心地滑的筹码</span>
+    </div>
+
+    <button class="map-shop map-item-shop" id="mapItemShop" type="button" title="道具商店">
+      <img src="sprites/lobby-item-shop.png" alt="道具商店" draggable="false">
+    </button>
+    <button class="map-shop map-cosm-shop" id="mapCosmeticsShop" type="button" title="化妆店">
+      <img src="sprites/lobby-cosm-shop.png" alt="化妆店" draggable="false">
+    </button>
+
+    <button class="map-board map-ach-board" id="mapAchBoard" type="button" title="成就告示栏">
+      <span class="face"><span class="ach-crown" aria-hidden="true">👑</span><span class="ach-title">成就榜</span></span>
+      <span class="post"></span>
+    </button>
+
+    <button class="map-board map-challenge-board" id="mapChallengeBoard" type="button" title="本层特殊挑战">
+      <span class="face">
+        <span class="ch-title">本层挑战</span>
+        <strong id="mapChallengeText">点此接取</strong>
+        <small id="mapChallengeMeta">奖励 +4</small>
+        <em id="mapChallengeState">未接取</em>
+      </span>
+      <span class="post"></span>
+    </button>
+
+    <button class="lobby-car" id="lobbyCar" type="button" title="上车开始">
+      <svg class="sedan-svg" viewBox="0 0 520 230" aria-hidden="true">
+        <ellipse cx="270" cy="198" rx="210" ry="16" fill="rgba(0,0,0,.22)"/>
+        <path d="M38 138 C46 118, 78 108, 118 104 L168 78 C196 52, 250 42, 318 46 C372 50, 408 68, 430 92 L470 104 C498 110, 508 124, 506 142 L500 164 C496 176, 484 182, 466 182 L78 182 C54 182, 36 170, 34 154 Z" fill="#141414" stroke="#050505" stroke-width="3"/>
+        <path d="M188 76 C220 54, 300 48, 360 62 C330 58, 250 60, 206 80 Z" fill="#3a3a3a" opacity=".7"/>
+        <path d="M176 100 L206 74 C236 56, 286 54, 318 62 L318 102 Z" fill="#1d3344" stroke="#8ea0aa" stroke-width="2"/>
+        <path d="M328 64 C368 70, 400 86, 418 102 L328 102 Z" fill="#1a2c3a" stroke="#8ea0aa" stroke-width="2"/>
+        <path d="M52 128 L470 118" stroke="#c9c2b0" stroke-width="3" opacity=".85"/>
+        <path d="M250 104 L246 176" stroke="#2c2c2c" stroke-width="2"/>
+        <path d="M338 102 L342 176" stroke="#2c2c2c" stroke-width="2"/>
+        <rect x="214" y="132" width="18" height="5" rx="2" fill="#d0c8b4"/>
+        <rect x="300" y="130" width="18" height="5" rx="2" fill="#d0c8b4"/>
+        <path d="M468 118 C492 120, 500 132, 494 146 L468 142 Z" fill="#f3e7a8"/>
+        <path d="M40 132 C34 138, 34 154, 42 160 L54 156 L52 134 Z" fill="#b4232c"/>
+        <rect x="456" y="148" width="28" height="8" rx="2" fill="#2a2a2a" stroke="#aaa38f"/>
+        <circle cx="132" cy="182" r="32" fill="#111"/>
+        <circle cx="132" cy="182" r="20" fill="#2b2b2b" stroke="#cfc6b2" stroke-width="4"/>
+        <circle cx="132" cy="182" r="7" fill="#ddd4c0"/>
+        <circle cx="392" cy="182" r="32" fill="#111"/>
+        <circle cx="392" cy="182" r="20" fill="#2b2b2b" stroke="#cfc6b2" stroke-width="4"/>
+        <circle cx="392" cy="182" r="7" fill="#ddd4c0"/>
+        <rect x="28" y="160" width="14" height="7" rx="2" fill="#777"/>
+        <g class="car-exhaust" aria-hidden="true">
+          <circle class="ex e1" cx="16" cy="158" r="8" fill="rgba(210,210,210,.55)"/>
+          <circle class="ex e2" cx="4" cy="146" r="11" fill="rgba(210,210,210,.38)"/>
+          <circle class="ex e3" cx="-6" cy="132" r="13" fill="rgba(210,210,210,.22)"/>
+        </g>
+      </svg>
+      <span class="car-label">出发</span>
+    </button>
+
+    <div class="lobby-smoker" id="lobbySmoker" aria-label="西装豆抽烟">
+      <div class="lobby-bean-stack smoker-stack">
+        <img class="lobby-bean-plain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" src="sprites/overlay-body_suit.png" alt="" draggable="false">
+      </div>
+      <span class="cigarette" aria-hidden="true"></span>
+      <span class="smoke" aria-hidden="true"></span>
+      <span class="smoke s2" aria-hidden="true"></span>
+      <span class="smoker-tag">荷官豆</span>
+    </div>
+
+    <div class="lobby-walker" id="lobbyWalker" aria-label="你的豆子">
+      <div class="lobby-bean-stack" id="lobbyWalkerStack">
+        <img class="lobby-bean-back" id="lobbyWalkBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="lobbyWalkPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="lobbyWalkBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="lobbyWalkBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="lobbyWalkFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="lobbyWalkHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="lobbyWalkName">摸鱼豆</div>
+    </div>
+  </div>
+  <div class="lobby-hint">点击地面走动 · 先逛商店 · 点告示牌接挑战 · 点黑色轿车上车</div>
+  <button class="lobby-reset-btn" id="lobbyReset" type="button" title="重置游戏">重置游戏</button>
+  <div class="lobby-toast" id="lobbyToast" hidden></div>
+</div>
+<div class="map-scene scene-items shop-world walk-map" id="sceneItems" hidden>
+  <div class="walk-ground wood-shop-ground" id="itemShopGround">
+    <div class="wood-wall" aria-hidden="true"></div>
+    <div class="wood-floor" aria-hidden="true"></div>
+    <div class="shop-notice map-prop" id="itemNoticeBoard" style="left:6%;bottom:52%" aria-label="道具说明告示牌">
+      <div class="shop-notice-frame">
+        <strong>道具说明</strong>
+        <p id="itemNoticeText">走到台柱前点一下，放进推车；推到前台结账。</p>
+        <p class="notice-bal">点券 <strong id="itemTicketBal">0</strong> · 携带 <span id="itemCarryCount">0</span>/10</p>
+      </div>
+      <span class="shop-notice-post"></span>
+    </div>
+    <div class="map-ped-row" id="itemShopShelf"></div>
+    <button class="shop-refresh-btn map-prop ready" id="btnItemRefresh" type="button" title="刷新货架" style="left:48%;bottom:18%" aria-label="刷新">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 18a22 22 0 1 0 2 18" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M52 8v16h-16" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="shop-counter small-counter map-prop" id="itemCounter" type="button" style="right:7%;bottom:10%" title="前台结账">
+      <div class="counter-top"></div>
+      <div class="counter-front">结账</div>
+      <div class="counter-clerk item-clerk" aria-hidden="true">
+        <div class="lobby-bean-stack smoker-stack">
+          <img class="lobby-bean-plain" src="sprites/plain-yellow.png" alt="" draggable="false">
+          <img class="lobby-bean-body" src="sprites/overlay-body_suit.png" alt="" draggable="false">
+          <img class="lobby-bean-face" src="sprites/overlay-face_3d.png" alt="" draggable="false">
+          <img class="lobby-bean-hat" src="sprites/overlay-hat_top.png" alt="" draggable="false">
+        </div>
+      </div>
+    </button>
+    <button class="shop-exit-door map-prop" id="btnItemLeave" type="button" style="left:5%;bottom:8%" title="离开">
+      <span class="exit-arch"></span>
+      <span class="exit-label">出口</span>
+    </button>
+    <div class="map-walker" id="itemShopWalker" style="left:18%;bottom:22%">
+      <div class="lobby-bean-stack" id="itemShopWalkerStack">
+        <img class="lobby-bean-back" id="itemWalkBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="itemWalkPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="itemWalkBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="itemWalkBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="itemWalkFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="itemWalkHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="itemWalkName">摸鱼豆</div>
+    </div>
+    <div class="shop-cart map-prop" id="itemCart" style="left:28%;bottom:16%" aria-label="购物推车">
+      <svg class="cart-svg" viewBox="0 0 140 110" aria-hidden="true">
+        <rect x="20" y="16" width="84" height="46" rx="3" fill="#d9e2ea" stroke="#2c333c" stroke-width="4"/>
+        <path d="M20 28 H104 M20 40 H104 M20 51 H104" stroke="#5c6772" stroke-width="2"/>
+        <path d="M36 16 V62 M52 16 V62 M68 16 V62 M84 16 V62" stroke="#5c6772" stroke-width="2"/>
+        <path d="M104 18 L122 8" stroke="#2c333c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 4 H132" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M28 62 V78 M96 62 V78" stroke="#2c333c" stroke-width="4"/>
+        <circle cx="34" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="52" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="88" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="106" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="34" cy="90" r="3" fill="#bbb"/>
+        <circle cx="52" cy="90" r="3" fill="#bbb"/>
+        <circle cx="88" cy="90" r="3" fill="#bbb"/>
+        <circle cx="106" cy="90" r="3" fill="#bbb"/>
+      </svg>
+      <div class="cart-basket" id="itemCartBasket"></div>
+      <div class="cart-count" id="itemCartCount">0</div>
+    </div>
+    <span id="itemShopTitle" hidden>道具商店</span>
+    <p id="itemShopHint" hidden></p>
+    <div id="itemOwned" hidden></div>
+  </div>
+</div>
+
+<div class="map-scene scene-cosmetics cloth-world walk-map" id="sceneCosmetics" hidden>
+  <div class="walk-ground cloth-shop-ground" id="cosmShopGround">
+    <div class="cloth-wall" aria-hidden="true"></div>
+    <div class="cloth-floor" aria-hidden="true"></div>
+    <div class="cloth-balance-chip map-prop" style="left:8%;bottom:78%">成就点 <strong id="shopBalance">0</strong> · 已花 <span id="shopSpent">0</span></div>
+    <div class="map-ped-row cosm-ped-row" id="cosmOfferShelf"></div>
+    <div class="legacy-cosm-hidden" hidden>
+      <div id="shopShelfHead"></div>
+      <div id="shopShelfBeard"></div>
+      <div id="shopShelfBody"></div>
+      <div id="shopShelfOther"></div>
+    </div>
+    <button class="wardrobe-door cloth-wardrobe map-prop" id="wardrobeDoor" type="button" style="left:6%;bottom:28%">
+      <div class="wardrobe-knob"></div>
+      <strong>衣柜</strong>
+      <small>全部服装</small>
+    </button>
+    <button class="shop-counter small-counter cloth-counter map-prop" id="cosmCounter" type="button" style="right:7%;bottom:10%" title="前台结账">
+      <div class="counter-top"></div>
+      <div class="counter-front">结账</div>
+      <div class="counter-clerk cosm-clerk" aria-hidden="true">
+        <div class="lobby-bean-stack smoker-stack">
+          <img class="lobby-bean-plain" src="sprites/plain-purple.png" alt="" draggable="false">
+          <img class="lobby-bean-body" src="sprites/overlay-body_scarf.png" alt="" draggable="false">
+          <img class="lobby-bean-hat" src="sprites/overlay-hair_ponytail.png" alt="" draggable="false">
+        </div>
+      </div>
+    </button>
+    <button class="shop-exit-door map-prop" id="btnCosmLeave" type="button" style="left:5%;bottom:8%" title="离开">
+      <span class="exit-arch"></span>
+      <span class="exit-label">出口</span>
+    </button>
+    <div class="map-walker" id="cosmShopWalker" style="left:22%;bottom:20%">
+      <div class="lobby-bean-stack" id="cosmShopWalkerStack">
+        <img class="lobby-bean-back" id="cosmWalkBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="cosmWalkPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="cosmWalkBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="cosmWalkBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="cosmWalkFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="cosmWalkHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="cosmWalkName">摸鱼豆</div>
+    </div>
+    <div class="shop-cart map-prop" id="cosmCart" style="left:32%;bottom:16%" aria-label="购物推车">
+      <svg class="cart-svg" viewBox="0 0 140 110" aria-hidden="true">
+        <rect x="20" y="16" width="84" height="46" rx="3" fill="#d9e2ea" stroke="#2c333c" stroke-width="4"/>
+        <path d="M20 28 H104 M20 40 H104 M20 51 H104" stroke="#5c6772" stroke-width="2"/>
+        <path d="M36 16 V62 M52 16 V62 M68 16 V62 M84 16 V62" stroke="#5c6772" stroke-width="2"/>
+        <path d="M104 18 L122 8" stroke="#2c333c" stroke-width="5" stroke-linecap="round"/>
+        <path d="M116 4 H132" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M28 62 V78 M96 62 V78" stroke="#2c333c" stroke-width="4"/>
+        <circle cx="34" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="52" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="88" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="106" cy="90" r="9" fill="#222" stroke="#111" stroke-width="2"/>
+        <circle cx="34" cy="90" r="3" fill="#bbb"/>
+        <circle cx="52" cy="90" r="3" fill="#bbb"/>
+        <circle cx="88" cy="90" r="3" fill="#bbb"/>
+        <circle cx="106" cy="90" r="3" fill="#bbb"/>
+      </svg>
+      <div class="cart-basket" id="cosmCartBasket"></div>
+      <div class="cart-count" id="cosmCartCount">0</div>
+    </div>
+  </div>
+  <div class="wardrobe-overlay" id="wardrobeInner" hidden>
+    <div class="wardrobe-sheet text-wardrobe">
+      <h3>我的衣柜</h3>
+      <div class="wardrobe-section cosm-rename-row">
+        <label for="cosmRenameInput">改名</label>
+        <input id="cosmRenameInput" class="cosm-rename-input" type="text" maxlength="8" placeholder="摸鱼豆">
+        <button class="btn cyan" id="btnCosmRename" type="button">保存名字</button>
+      </div>
+      <div class="wardrobe-section"><h4>皮肤颜色</h4><div class="shop-shelf shop-shelf-colors" id="shopColors"></div></div>
+      <div class="wardrobe-section"><h4>机台皮肤</h4><div class="skin-picks" id="skinPicks"></div></div>
+      <div class="wardrobe-section"><h4>全部服装</h4><div class="wardrobe-list" id="wardrobeList"></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="map-scene scene-casino casino-world walk-map" id="sceneCasino" hidden>
+  <div class="walk-ground casino-carpet-ground" id="casinoGround">
+    <div class="casino-carpet" aria-hidden="true"></div>
+    <div class="casino-plaque map-prop" id="casinoPlaque" style="left:3%;bottom:78%">
+      <div>第 <strong id="towerDay">1</strong> 天 · <strong id="towerFloor">1</strong> 层</div>
+      <div class="casino-score short" id="towerScoreLine">筹码 <strong id="towerCredits">0</strong> / 配额 <strong id="towerTarget">0</strong></div>
+      <div class="casino-timer" id="towerTimer">05:00</div>
+      <div class="casino-tickets">点券 <strong id="towerTickets">0</strong></div>
+      <div class="casino-challenge" id="towerChallengeChip"><span id="towerChallenge">未接取</span><small id="towerChallengeMeta"></small></div>
+    </div>
+    <div class="casino-cabinets top-row" id="casinoCabinetsTop"></div>
+    <div class="casino-cabinets bot-row" id="casinoCabinetsBot"></div>
+    <div class="casino-npcs" aria-hidden="true" id="casinoNpcs"></div>
+    <div class="map-walker" id="casinoWalker" style="left:18%;bottom:18%">
+      <div class="lobby-bean-stack" id="casinoWalkerStack">
+        <img class="lobby-bean-back" id="casinoWalkBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="casinoWalkPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="casinoWalkBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="casinoWalkBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="casinoWalkFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="casinoWalkHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="casinoWalkName">摸鱼豆</div>
+    </div>
+    <button class="casino-backpack" id="casinoBackpack" type="button" title="背包" aria-label="背包">
+      <img src="sprites/backpack.png" alt="背包" draggable="false">
+    </button>
+    <button class="btn gold casino-end map-prop" id="btnEndFloor" type="button" hidden style="right:3%;bottom:78%">今天收工</button>
+  </div>
+</div>
+
+
+<div class="map-scene scene-boss walk-map" id="sceneBoss" hidden>
+  <div class="walk-ground boss-ground" id="bossGround">
+    <div class="boss-chandeliers" aria-hidden="true">
+      <span class="boss-chandelier c1"></span>
+      <span class="boss-chandelier c2"></span>
+      <span class="boss-chandelier c3"></span>
+    </div>
+    <div class="boss-pillar left" aria-hidden="true"></div>
+    <div class="boss-pillar right" aria-hidden="true"></div>
+    <div class="boss-carpet" aria-hidden="true"></div>
+    <div class="boss-spotlight" aria-hidden="true"></div>
+    <div class="boss-hud" id="bossHud">
+      <div>第 13 天 · BOSS 房</div>
+      <div>筹码 <strong id="bossCredits">0</strong></div>
+      <div id="bossStatus">先到中间 ATM 取钱</div>
+    </div>
+    <button class="boss-coin" id="bossCoinTable" type="button" title="最后一搏">
+      <div class="coin-face">¥</div>
+      <div class="boss-label">抛硬币</div>
+    </button>
+    <button class="boss-atm" id="bossAtm" type="button" title="ATM">
+      <div class="atm-screen" id="bossAtmScreen">ATM</div>
+      <div class="atm-slot"></div>
+      <div class="boss-label">取钱</div>
+    </button>
+    <button class="boss-man" id="bossMan" type="button" title="赌场老板">
+      <svg class="boss-figure" viewBox="0 -6 240 286" aria-hidden="true">
+  <defs>
+    <radialGradient id="bossSpotGrad" cx="50%" cy="30%" r="60%">
+      <stop offset="0" stop-color="#fff8d6" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#ffe39a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#ffe39a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bossSuitGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#26262e"/>
+      <stop offset=".5" stop-color="#14141a"/>
+      <stop offset="1" stop-color="#0a0a0e"/>
+    </linearGradient>
+    <linearGradient id="bossSkinGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efc294"/>
+      <stop offset="1" stop-color="#d59a66"/>
+    </linearGradient>
+  </defs>
+  <ellipse class="boss-spot" cx="120" cy="120" rx="118" ry="130" fill="url(#bossSpotGrad)"/>
+  <ellipse cx="120" cy="268" rx="104" ry="11" fill="#000" opacity=".62"/>
+  <ellipse cx="120" cy="266" rx="80" ry="7" fill="#000" opacity=".35"/>
+  <!-- legs -->
+  <path d="M74 222 L70 258 L104 258 L106 226 Z" fill="#101015" stroke="#050507" stroke-width="3"/>
+  <path d="M136 226 L138 258 L172 258 L168 222 Z" fill="#101015" stroke="#050507" stroke-width="3"/>
+  <path d="M62 256 L106 256 L108 266 L58 266 Z" fill="#050507"/>
+  <path d="M136 256 L180 256 L184 266 L134 266 Z" fill="#050507"/>
+  <!-- arms -->
+  <path d="M44 112 C22 128 14 170 26 206 C30 216 46 216 48 206 C44 176 50 146 66 128 Z" fill="url(#bossSuitGrad)" stroke="#050507" stroke-width="3"/>
+  <path d="M196 112 C218 128 226 170 214 206 C210 216 194 216 192 206 C196 176 190 146 174 128 Z" fill="url(#bossSuitGrad)" stroke="#050507" stroke-width="3"/>
+  <!-- body: huge belly -->
+  <path d="M52 118 C34 140 22 176 30 214 C36 240 70 252 120 252 C170 252 204 240 210 214 C218 176 206 140 188 118 C176 100 150 94 120 94 C90 94 64 100 52 118 Z" fill="url(#bossSuitGrad)" stroke="#050507" stroke-width="3.5"/>
+  <!-- shirt stretched over belly -->
+  <path d="M92 98 L120 128 L148 98 L156 104 C168 140 170 196 160 236 C146 242 94 242 80 236 C70 196 72 140 84 104 Z" fill="#f4f1ea" stroke="#bdb7aa" stroke-width="1.5"/>
+  <path d="M92 150 C104 156 136 156 148 150" fill="none" stroke="#d9d3c6" stroke-width="2"/>
+  <path d="M88 190 C104 198 136 198 152 190" fill="none" stroke="#d9d3c6" stroke-width="2"/>
+  <!-- tie -->
+  <path d="M112 104 L128 104 L126 116 L114 116 Z" fill="#7d1320" stroke="#4a0a12" stroke-width="1.5"/>
+  <path d="M114 116 L126 116 L134 176 L120 190 L106 176 Z" fill="#8e1624" stroke="#4a0a12" stroke-width="1.5"/>
+  <!-- jacket panels pulled apart by belly -->
+  <path d="M52 118 C64 100 90 94 120 94 L104 112 L92 100 L80 236 C60 238 38 230 30 214 C22 176 34 140 52 118 Z" fill="url(#bossSuitGrad)" stroke="#050507" stroke-width="3"/>
+  <path d="M188 118 C176 100 150 94 120 94 L136 112 L148 100 L160 236 C180 238 202 230 210 214 C218 176 206 140 188 118 Z" fill="url(#bossSuitGrad)" stroke="#050507" stroke-width="3"/>
+  <!-- lapels -->
+  <path d="M92 98 L120 128 L104 132 L84 110 Z" fill="#1e1e26" stroke="#050507" stroke-width="2"/>
+  <path d="M148 98 L120 128 L136 132 L156 110 Z" fill="#1e1e26" stroke="#050507" stroke-width="2"/>
+  <!-- strained buttons with pull lines -->
+  <path d="M80 176 L70 172 M80 176 L71 181 M160 176 L170 172 M160 176 L169 181" stroke="#3a3a44" stroke-width="1.6"/>
+  <path d="M82 206 L72 204 M82 206 L73 211 M158 206 L168 204 M158 206 L167 211" stroke="#3a3a44" stroke-width="1.6"/>
+  <circle cx="82" cy="176" r="4" fill="#c9a24a" stroke="#050507" stroke-width="1.5"/>
+  <circle cx="158" cy="176" r="4" fill="#c9a24a" stroke="#050507" stroke-width="1.5"/>
+  <circle cx="84" cy="206" r="4" fill="#c9a24a" stroke="#050507" stroke-width="1.5"/>
+  <circle cx="156" cy="206" r="4" fill="#c9a24a" stroke="#050507" stroke-width="1.5"/>
+  <!-- hands -->
+  <ellipse cx="36" cy="212" rx="13" ry="11" fill="url(#bossSkinGrad)" stroke="#5a3a22" stroke-width="2.5"/>
+  <path d="M27 212 L26 220 M33 216 L33 223 M40 216 L40 222" stroke="#a8734a" stroke-width="1.6"/>
+  <ellipse cx="204" cy="212" rx="13" ry="11" fill="url(#bossSkinGrad)" stroke="#5a3a22" stroke-width="2.5"/>
+  <path d="M213 212 L214 220 M207 216 L207 223 M200 216 L200 222" stroke="#a8734a" stroke-width="1.6"/>
+  <rect x="196" y="214" width="8" height="5" rx="1.5" fill="#f0c84a" stroke="#8a6b1a" stroke-width="1.2"/>
+  <circle cx="200" cy="214" r="2.4" fill="#d6283a" stroke="#8a6b1a" stroke-width="1"/>
+  <!-- short neck / double chin -->
+  <path d="M96 80 L96 100 C104 106 136 106 144 100 L144 80 Z" fill="#d59a66" stroke="#5a3a22" stroke-width="2"/>
+  <ellipse cx="120" cy="62" rx="44" ry="40" fill="url(#bossSkinGrad)" stroke="#5a3a22" stroke-width="3"/>
+  <path d="M84 76 C86 100 154 100 156 76 C150 92 90 92 84 76 Z" fill="#dca373" stroke="#5a3a22" stroke-width="2"/>
+  <path d="M92 88 C102 98 138 98 148 88" fill="none" stroke="#b9814f" stroke-width="2"/>
+  <!-- slicked hair -->
+  <path d="M78 54 C78 24 162 24 162 54 C154 40 140 36 120 36 C100 36 86 40 78 54 Z" fill="#1a1410" stroke="#0a0806" stroke-width="2"/>
+  <path d="M92 40 C104 34 124 33 138 37" fill="none" stroke="#4a3a2a" stroke-width="2"/>
+  <!-- heavy brows, half-lidded eyes -->
+  <path d="M92 50 L112 55" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M148 50 L128 55" stroke="#1a1410" stroke-width="5" stroke-linecap="round"/>
+  <path d="M94 62 C98 58 108 58 112 62 C108 66 98 66 94 62 Z" fill="#f7f2ea" stroke="#5a3a22" stroke-width="1.5"/>
+  <path d="M128 62 C132 58 142 58 146 62 C142 66 132 66 128 62 Z" fill="#f7f2ea" stroke="#5a3a22" stroke-width="1.5"/>
+  <circle cx="103" cy="63" r="2.6" fill="#120c08"/>
+  <circle cx="137" cy="63" r="2.6" fill="#120c08"/>
+  <path d="M93 60.5 C98 57.5 108 57.5 113 60.5 L113 62 C108 60 98 60 93 62 Z" fill="#d9a06e"/>
+  <path d="M127 60.5 C132 57.5 142 57.5 147 60.5 L147 62 C142 60 132 60 127 62 Z" fill="#d9a06e"/>
+  <!-- nose -->
+  <path d="M120 62 C116 68 114 72 118 74 C120 75 122 75 123 73" fill="none" stroke="#a8734a" stroke-width="2" stroke-linecap="round"/>
+  <!-- frown -->
+  <path d="M104 84 C110 78 130 78 137 84" fill="none" stroke="#6e3424" stroke-width="3" stroke-linecap="round"/>
+  <path d="M102 86 L105 83 M140 86 L137 83" stroke="#6e3424" stroke-width="2" stroke-linecap="round"/>
+  <!-- thick cigar -->
+  <g transform="rotate(10 136 82)">
+    <rect x="134" y="78" width="44" height="11" rx="5" fill="#5a3218" stroke="#2a160c" stroke-width="2"/>
+    <rect x="140" y="78" width="6" height="11" fill="#c9a24a"/>
+    <rect x="172" y="79" width="7" height="9" rx="2" fill="#ff6a1a"/>
+    <rect x="174" y="81" width="4" height="5" rx="1" fill="#ffd36a"/>
+  </g>
+  <g class="boss-smoke" fill="none" stroke="#e8e8e8" stroke-linecap="round">
+    <path class="s1" d="M182 74 C190 64 176 56 186 44 C192 36 184 30 190 20" stroke-width="3" opacity=".7"/>
+    <path class="s2" d="M188 76 C180 66 194 58 186 48 C180 40 190 34 184 24" stroke-width="2.2" opacity=".5"/>
+  </g>
+</svg>
+      <div class="boss-label">还债</div>
+    </button>
+    <div class="map-walker" id="bossWalker" style="left:50%;bottom:12%">
+      <div class="lobby-bean-stack" id="bossWalkerStack">
+        <img class="lobby-bean-back" id="bossWalkBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="bossWalkPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="bossWalkBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="bossWalkBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="bossWalkFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="bossWalkHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="bossWalkName">摸鱼豆</div>
+    </div>
+    <div class="boss-toast" id="bossToast" hidden></div>
+  </div>
+</div>
+
+<div class="burial-scene" id="burialScene" hidden>
+  <div class="burial-world" id="burialWorld">
+    <svg class="burial-art" viewBox="0 0 1600 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="burialDirt" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8d7c66"/>
+          <stop offset="1" stop-color="#5c4c3c"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="820" fill="url(#burialDirt)"/>
+      <ellipse cx="240" cy="640" rx="180" ry="36" fill="#6a5846" opacity=".35"/>
+      <ellipse cx="1280" cy="180" rx="160" ry="28" fill="#4e4034" opacity=".28"/>
+      <path d="M0 700 C180 670, 360 720, 560 690 C820 650, 1100 730, 1600 680 L1600 820 L0 820 Z" fill="#4a3c30" opacity=".35"/>
+      <g fill="#2c211a" stroke="#1a130f" stroke-width="2">
+        <path d="M150 520 L162 250 L186 246 L176 530 Z"/>
+        <path d="M168 300 C120 270, 78 250, 48 214 L64 206 C104 236, 140 258, 176 276 Z"/>
+        <path d="M176 286 C230 250, 286 236, 340 198 L328 186 C276 214, 230 236, 172 262 Z"/>
+        <path d="M250 228 C286 210, 300 176, 292 146 L308 148 C318 186, 300 220, 262 242 Z"/>
+        <path d="M160 360 C108 346, 70 320, 42 286 L54 276 C86 310, 120 332, 166 344 Z"/>
+        <path d="M172 400 C220 392, 262 368, 300 330 L312 340 C270 382, 226 408, 174 418 Z"/>
+      </g>
+      <g transform="translate(292,150)">
+        <ellipse cx="28" cy="62" rx="26" ry="8" fill="rgba(0,0,0,.18)"/>
+        <path d="M8 46 C6 28, 22 16, 42 18 C62 16, 74 30, 68 46 C64 58, 46 64, 28 60 C16 58, 8 54, 8 46 Z" fill="#141416" stroke="#050505" stroke-width="2"/>
+        <path d="M18 40 C28 30, 48 28, 60 38 C50 36, 34 38, 22 46 Z" fill="#2a2c32"/>
+        <circle cx="58" cy="24" r="13" fill="#161618" stroke="#050505" stroke-width="2"/>
+        <path d="M68 22 L92 16 L70 30 Z" fill="#1c1c1e" stroke="#050505" stroke-width="1.5"/>
+        <path d="M70 28 L90 34 L68 32 Z" fill="#2a2218"/>
+        <circle cx="62" cy="22" r="2.4" fill="#f2d36b"/>
+        <path d="M16 50 L8 66 L22 54 Z" fill="#121214"/>
+        <path d="M30 58 L28 72 M40 58 L44 72" stroke="#1a1a1c" stroke-width="3" stroke-linecap="round"/>
+        <path d="M96 8 L112 0 M98 20 L118 18 M96 32 L114 40" stroke="#f0e2b8" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g fill="#2c211a" stroke="#1a130f" stroke-width="2">
+        <path d="M1408 500 L1418 230 L1440 228 L1432 510 Z"/>
+        <path d="M1424 280 C1470 250, 1510 236, 1548 200 L1536 190 C1500 220, 1464 240, 1420 258 Z"/>
+        <path d="M1418 300 C1370 276, 1336 250, 1310 214 L1322 206 C1350 240, 1382 262, 1424 278 Z"/>
+        <path d="M1428 370 C1480 360, 1520 334, 1554 300 L1564 312 C1526 350, 1482 376, 1430 388 Z"/>
+      </g>
+      <path d="M500 230 L580 206 L670 222 L760 202 L850 220 L940 204 L1040 228 L1088 310 L1072 410 L1094 520 L1056 640 L940 668 L840 650 L740 670 L630 652 L536 664 L492 560 L510 450 L488 340 Z" fill="#6b5640" stroke="#3e3024" stroke-width="4"/>
+      <path d="M548 268 L680 256 L800 266 L920 254 L1036 270 L1048 380 L1038 490 L1050 600 L920 614 L800 604 L680 616 L556 602 L544 490 L554 378 Z" fill="#3a2a20" stroke="#241910" stroke-width="5"/>
+      <path d="M590 306 L700 298 L810 306 L920 296 L1000 308 L1008 400 L1000 492 L1010 572 L910 582 L800 574 L690 584 L596 572 L588 490 L596 398 Z" fill="#1a120e"/>
+      <path d="M590 306 L1000 308 L1008 400 L596 398 Z" fill="#2a1d16"/>
+      <path d="M590 306 L596 398 L588 490 L544 490 L554 378 Z" fill="#241a14"/>
+      <path d="M596 572 L1010 572 L1050 600 L556 602 Z" fill="#120d0a"/>
+      <ellipse cx="450" cy="360" rx="16" ry="8" fill="#7a6550"/>
+      <ellipse cx="1140" cy="520" rx="18" ry="9" fill="#7a6550"/>
+      <ellipse cx="620" cy="690" rx="22" ry="8" fill="#6e5a46"/>
+      <ellipse cx="980" cy="300" rx="14" ry="7" fill="#806a52"/>
+    </svg>
+    <div class="burial-bags" aria-hidden="true">
+      <div class="body-bag bb1"><svg class="bag-svg" viewBox="0 0 160 280" aria-hidden="true">
+  <ellipse cx="84" cy="262" rx="48" ry="10" fill="rgba(0,0,0,.35)"/>
+  <path d="M80 14 C104 14, 118 32, 116 54 C128 66, 136 86, 132 108 C140 128, 138 156, 128 176 C132 198, 124 226, 108 242 C96 254, 64 254, 52 242 C36 226, 28 198, 32 176 C22 156, 20 128, 28 108 C24 86, 32 66, 44 54 C42 32, 56 14, 80 14 Z" fill="#4a525a" stroke="#1a1e22" stroke-width="4"/>
+  <path d="M80 22 C98 22, 108 36, 106 52 C116 64, 122 84, 118 104 C124 124, 122 150, 114 168 C116 190, 110 214, 98 230 C90 238, 70 238, 62 230 C50 214, 44 190, 46 168 C38 150, 36 124, 42 104 C38 84, 44 64, 54 52 C52 36, 62 22, 80 22 Z" fill="#5b646c"/>
+  <path d="M62 40 C70 34, 90 34, 98 42" fill="none" stroke="#7d868e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 92 C40 120, 42 150, 50 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M112 92 C120 120, 118 150, 110 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M80 36 L80 228" stroke="#1b2024" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 38 L80 226" stroke="#d7dee3" stroke-width="3" stroke-dasharray="6 5"/>
+  <rect x="72" y="118" width="16" height="22" rx="3" fill="#e6ebef" stroke="#6a737a" stroke-width="2"/>
+  <circle cx="80" cy="146" r="5" fill="#f2f5f7" stroke="#6a737a" stroke-width="2"/>
+  <path d="M46 108 C62 104, 98 104, 114 108" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <path d="M50 168 C66 164, 96 164, 112 168" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <rect x="40" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="110" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="44" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="108" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <path d="M68 236 L92 236 L88 252 L72 252 Z" fill="#d9c27a" stroke="#6a5420" stroke-width="2"/>
+  <path d="M74 242 L86 242" stroke="#6a5420" stroke-width="2"/>
+</svg></div>
+      <div class="body-bag bb2"><svg class="bag-svg" viewBox="0 0 160 280" aria-hidden="true">
+  <ellipse cx="84" cy="262" rx="48" ry="10" fill="rgba(0,0,0,.35)"/>
+  <path d="M80 14 C104 14, 118 32, 116 54 C128 66, 136 86, 132 108 C140 128, 138 156, 128 176 C132 198, 124 226, 108 242 C96 254, 64 254, 52 242 C36 226, 28 198, 32 176 C22 156, 20 128, 28 108 C24 86, 32 66, 44 54 C42 32, 56 14, 80 14 Z" fill="#4a525a" stroke="#1a1e22" stroke-width="4"/>
+  <path d="M80 22 C98 22, 108 36, 106 52 C116 64, 122 84, 118 104 C124 124, 122 150, 114 168 C116 190, 110 214, 98 230 C90 238, 70 238, 62 230 C50 214, 44 190, 46 168 C38 150, 36 124, 42 104 C38 84, 44 64, 54 52 C52 36, 62 22, 80 22 Z" fill="#5b646c"/>
+  <path d="M62 40 C70 34, 90 34, 98 42" fill="none" stroke="#7d868e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 92 C40 120, 42 150, 50 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M112 92 C120 120, 118 150, 110 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M80 36 L80 228" stroke="#1b2024" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 38 L80 226" stroke="#d7dee3" stroke-width="3" stroke-dasharray="6 5"/>
+  <rect x="72" y="118" width="16" height="22" rx="3" fill="#e6ebef" stroke="#6a737a" stroke-width="2"/>
+  <circle cx="80" cy="146" r="5" fill="#f2f5f7" stroke="#6a737a" stroke-width="2"/>
+  <path d="M46 108 C62 104, 98 104, 114 108" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <path d="M50 168 C66 164, 96 164, 112 168" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <rect x="40" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="110" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="44" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="108" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <path d="M68 236 L92 236 L88 252 L72 252 Z" fill="#d9c27a" stroke="#6a5420" stroke-width="2"/>
+  <path d="M74 242 L86 242" stroke="#6a5420" stroke-width="2"/>
+</svg></div>
+      <div class="body-bag bb3"><svg class="bag-svg" viewBox="0 0 160 280" aria-hidden="true">
+  <ellipse cx="84" cy="262" rx="48" ry="10" fill="rgba(0,0,0,.35)"/>
+  <path d="M80 14 C104 14, 118 32, 116 54 C128 66, 136 86, 132 108 C140 128, 138 156, 128 176 C132 198, 124 226, 108 242 C96 254, 64 254, 52 242 C36 226, 28 198, 32 176 C22 156, 20 128, 28 108 C24 86, 32 66, 44 54 C42 32, 56 14, 80 14 Z" fill="#4a525a" stroke="#1a1e22" stroke-width="4"/>
+  <path d="M80 22 C98 22, 108 36, 106 52 C116 64, 122 84, 118 104 C124 124, 122 150, 114 168 C116 190, 110 214, 98 230 C90 238, 70 238, 62 230 C50 214, 44 190, 46 168 C38 150, 36 124, 42 104 C38 84, 44 64, 54 52 C52 36, 62 22, 80 22 Z" fill="#5b646c"/>
+  <path d="M62 40 C70 34, 90 34, 98 42" fill="none" stroke="#7d868e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 92 C40 120, 42 150, 50 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M112 92 C120 120, 118 150, 110 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M80 36 L80 228" stroke="#1b2024" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 38 L80 226" stroke="#d7dee3" stroke-width="3" stroke-dasharray="6 5"/>
+  <rect x="72" y="118" width="16" height="22" rx="3" fill="#e6ebef" stroke="#6a737a" stroke-width="2"/>
+  <circle cx="80" cy="146" r="5" fill="#f2f5f7" stroke="#6a737a" stroke-width="2"/>
+  <path d="M46 108 C62 104, 98 104, 114 108" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <path d="M50 168 C66 164, 96 164, 112 168" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <rect x="40" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="110" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="44" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="108" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <path d="M68 236 L92 236 L88 252 L72 252 Z" fill="#d9c27a" stroke="#6a5420" stroke-width="2"/>
+  <path d="M74 242 L86 242" stroke="#6a5420" stroke-width="2"/>
+</svg></div>
+      <div class="body-bag bb4"><svg class="bag-svg" viewBox="0 0 160 280" aria-hidden="true">
+  <ellipse cx="84" cy="262" rx="48" ry="10" fill="rgba(0,0,0,.35)"/>
+  <path d="M80 14 C104 14, 118 32, 116 54 C128 66, 136 86, 132 108 C140 128, 138 156, 128 176 C132 198, 124 226, 108 242 C96 254, 64 254, 52 242 C36 226, 28 198, 32 176 C22 156, 20 128, 28 108 C24 86, 32 66, 44 54 C42 32, 56 14, 80 14 Z" fill="#4a525a" stroke="#1a1e22" stroke-width="4"/>
+  <path d="M80 22 C98 22, 108 36, 106 52 C116 64, 122 84, 118 104 C124 124, 122 150, 114 168 C116 190, 110 214, 98 230 C90 238, 70 238, 62 230 C50 214, 44 190, 46 168 C38 150, 36 124, 42 104 C38 84, 44 64, 54 52 C52 36, 62 22, 80 22 Z" fill="#5b646c"/>
+  <path d="M62 40 C70 34, 90 34, 98 42" fill="none" stroke="#7d868e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M48 92 C40 120, 42 150, 50 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M112 92 C120 120, 118 150, 110 176" fill="none" stroke="#3a4248" stroke-width="3"/>
+  <path d="M80 36 L80 228" stroke="#1b2024" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 38 L80 226" stroke="#d7dee3" stroke-width="3" stroke-dasharray="6 5"/>
+  <rect x="72" y="118" width="16" height="22" rx="3" fill="#e6ebef" stroke="#6a737a" stroke-width="2"/>
+  <circle cx="80" cy="146" r="5" fill="#f2f5f7" stroke="#6a737a" stroke-width="2"/>
+  <path d="M46 108 C62 104, 98 104, 114 108" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <path d="M50 168 C66 164, 96 164, 112 168" fill="none" stroke="#2c3338" stroke-width="5"/>
+  <rect x="40" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="110" y="102" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="44" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <rect x="108" y="162" width="10" height="14" rx="2" fill="#cfd6db"/>
+  <path d="M68 236 L92 236 L88 252 L72 252 Z" fill="#d9c27a" stroke="#6a5420" stroke-width="2"/>
+  <path d="M74 242 L86 242" stroke="#6a5420" stroke-width="2"/>
+</svg></div>
+    </div>
+    <div class="burial-shovel sh-left" aria-hidden="true"></div>
+    <div class="burial-shovel sh-right" aria-hidden="true"></div>
+    <div class="burial-smoker left" aria-hidden="true">
+      <div class="lobby-bean-stack smoker-stack">
+        <img class="lobby-bean-plain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" src="sprites/overlay-body_suit.png" alt="" draggable="false">
+      </div>
+      <span class="cigarette"></span>
+      <span class="smoke"></span>
+      <span class="smoke s2"></span>
+    </div>
+    <div class="burial-smoker right" aria-hidden="true">
+      <div class="lobby-bean-stack smoker-stack">
+        <img class="lobby-bean-plain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" src="sprites/overlay-body_suit.png" alt="" draggable="false">
+      </div>
+      <span class="cigarette"></span>
+      <span class="smoke"></span>
+      <span class="smoke s2"></span>
+    </div>
+    <div class="burial-car" aria-hidden="true"><svg class="sedan-svg" viewBox="0 0 520 230" aria-hidden="true">
+        <ellipse cx="270" cy="198" rx="210" ry="16" fill="rgba(0,0,0,.22)"/>
+        <path d="M38 138 C46 118, 78 108, 118 104 L168 78 C196 52, 250 42, 318 46 C372 50, 408 68, 430 92 L470 104 C498 110, 508 124, 506 142 L500 164 C496 176, 484 182, 466 182 L78 182 C54 182, 36 170, 34 154 Z" fill="#141414" stroke="#050505" stroke-width="3"/>
+        <path d="M188 76 C220 54, 300 48, 360 62 C330 58, 250 60, 206 80 Z" fill="#3a3a3a" opacity=".7"/>
+        <path d="M176 100 L206 74 C236 56, 286 54, 318 62 L318 102 Z" fill="#1d3344" stroke="#8ea0aa" stroke-width="2"/>
+        <path d="M328 64 C368 70, 400 86, 418 102 L328 102 Z" fill="#1a2c3a" stroke="#8ea0aa" stroke-width="2"/>
+        <path d="M52 128 L470 118" stroke="#c9c2b0" stroke-width="3" opacity=".85"/>
+        <path d="M250 104 L246 176" stroke="#2c2c2c" stroke-width="2"/>
+        <path d="M338 102 L342 176" stroke="#2c2c2c" stroke-width="2"/>
+        <rect x="214" y="132" width="18" height="5" rx="2" fill="#d0c8b4"/>
+        <rect x="300" y="130" width="18" height="5" rx="2" fill="#d0c8b4"/>
+        <path d="M468 118 C492 120, 500 132, 494 146 L468 142 Z" fill="#f3e7a8"/>
+        <path d="M40 132 C34 138, 34 154, 42 160 L54 156 L52 134 Z" fill="#b4232c"/>
+        <rect x="456" y="148" width="28" height="8" rx="2" fill="#2a2a2a" stroke="#aaa38f"/>
+        <circle cx="132" cy="182" r="32" fill="#111"/>
+        <circle cx="132" cy="182" r="20" fill="#2b2b2b" stroke="#cfc6b2" stroke-width="4"/>
+        <circle cx="132" cy="182" r="7" fill="#ddd4c0"/>
+        <circle cx="392" cy="182" r="32" fill="#111"/>
+        <circle cx="392" cy="182" r="20" fill="#2b2b2b" stroke="#cfc6b2" stroke-width="4"/>
+        <circle cx="392" cy="182" r="7" fill="#ddd4c0"/>
+        <rect x="28" y="160" width="14" height="7" rx="2" fill="#777"/>
+        <g class="car-exhaust" aria-hidden="true">
+          <circle class="ex e1" cx="16" cy="158" r="8" fill="rgba(210,210,210,.55)"/>
+          <circle class="ex e2" cx="4" cy="146" r="11" fill="rgba(210,210,210,.38)"/>
+          <circle class="ex e3" cx="-6" cy="132" r="13" fill="rgba(210,210,210,.22)"/>
+        </g>
+      </svg></div>
+    <div class="burial-jumper" id="burialJumper">
+      <div class="lobby-bean-stack" id="burialJumpStack">
+        <img class="lobby-bean-back" id="burialJumpBack" alt="" draggable="false" hidden>
+        <img class="lobby-bean-plain" id="burialJumpPlain" src="sprites/plain-blue.png" alt="" draggable="false">
+        <img class="lobby-bean-body" id="burialJumpBody" alt="" draggable="false" hidden>
+        <img class="lobby-bean-beard" id="burialJumpBeard" alt="" draggable="false" hidden>
+        <img class="lobby-bean-face" id="burialJumpFace" alt="" draggable="false" hidden>
+        <img class="lobby-bean-hat" id="burialJumpHat" alt="" draggable="false" hidden>
+      </div>
+      <div class="lobby-walker-name" id="burialJumpName">摸鱼豆</div>
+    </div>
+  </div>
+  <div class="burial-fade" id="burialFade"></div>
+  <div class="burial-epitaph" id="burialEpitaph" hidden></div>
+  <button class="btn gold burial-rebirth" id="btnBurialRebirth" type="button" hidden>重生</button>
+</div>
+<div class="stage game-popup" id="stage" hidden>
+  <div class="game-popup-backdrop" id="gamePopupBackdrop"></div>
+  <div class="game-popup-frame">
+    <button class="game-popup-close" id="btnCloseGamePopup" type="button" title="回赌场">✕</button>
+    <aside class="mascot-stage mood-idle popup-hide-mascot" id="mascotStage" aria-label="摸鱼豆立绘" hidden>
+  <div class="mascot-stack" id="mascotStack">
+    <svg class="mascot-fx mascot-aura" id="mascotAura" viewBox="0 0 275 465" aria-hidden="true"></svg>
+    <img class="mascot-layer mascot-body-back" id="mascotBodyBackImg" alt="" draggable="false" hidden>
+    <img class="mascot-layer mascot-plain" id="mascotPlain" src="sprites/plain.png" alt="" draggable="false">
+    <img class="mascot-layer mascot-body-ov" id="mascotBodyImg" alt="" draggable="false" hidden>
+    <img class="mascot-layer mascot-beard-ov" id="mascotBeardImg" alt="" draggable="false" hidden>
+    <img class="mascot-layer mascot-face-ov" id="mascotFaceImg" alt="" draggable="false" hidden>
+    <img class="mascot-layer mascot-hat-ov" id="mascotHatImg" alt="" draggable="false" hidden>
+    <svg class="mascot-fx mascot-prop" id="mascotProp" viewBox="0 0 275 465" aria-hidden="true"></svg>
+  </div>
+  <button class="mascot-caption" id="mascotCaption" type="button" title="点击改名">摸鱼豆</button>
+</aside>
+    <div class="cabinet" id="cabinet">
+      <div class="grille"></div>
+      <div class="screen">
+        <div id="fx"></div>
+        <div class="cabinet-tools popup-hide-tools" id="cabinetTools" hidden>
+      <button class="ghost" id="btnAchievements" type="button">成就</button>
+      <button class="ghost" id="btnShop" type="button">化妆店</button>
+      <button class="ghost" id="btnItems" type="button">道具</button>
+      <button class="ghost" id="btnFullscreen" type="button">全屏</button>
+    </div>
+    <button class="backpack-btn" id="btnBackpack" type="button" title="背包" hidden>🎒</button>
+        <button class="popup-credit-btn" id="btnOpenKeypad" type="button">
+          <small>输入 credit</small>
+          <strong class="bet-num" id="popupBetNum">20</strong>
+        </button>
+        <div class="tower-hud" id="towerHud" hidden></div>
+        <div class="item-offer" id="itemOffer" hidden>
+      <div class="item-offer-text" id="itemOfferText"></div>
+      <div class="item-offer-actions">
+        <button class="btn cyan" id="itemOfferYes" type="button">转动</button>
+        <button class="btn gold" id="itemOfferNo" type="button">放弃</button>
+      </div>
+    </div>
+        <div class="tabs popup-hide-tabs" id="tabs" hidden></div>
+
+    <div class="view" id="view-poker">
+      <div class="layout">
+        <section>
+          <div class="panel-title">奖金 <small>BONUS</small></div>
+          <div class="jackpots" id="jackpots"></div>
+        </section>
+        <section class="brand">
+          <h1>同花顺</h1>
+          <div class="tools">
+            <button class="ghost" data-rules="poker" type="button">规则</button>
+            <button class="ghost mute-btn" type="button">声音开</button>
+          </div>
+          <div class="banner" id="banner-poker">押好注，发五张牌</div>
+        </section>
+        <section>
+          <div class="panel-title">得分 <small>POKER POINTS</small></div>
+          <table class="pay" id="pay"></table>
+        </section>
+      </div>
+      <div class="cards" id="cards"></div>
+      <div class="guess" id="guess" hidden>
+        <div class="mini-card" id="guessCard"></div>
+        <div class="guess-row">
+          <button class="btn red" id="low" type="button">小</button>
+          <button class="btn red" id="high" type="button">大</button>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="go" type="button">发牌</button>
+          <button class="btn gold" id="take" type="button" hidden>收下</button>
+          <button class="btn red" id="doub" type="button" hidden>比倍</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-bj" hidden>
+      <section class="brand">
+        <h1>21点</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="bj" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-bj">押好注，开一局</div>
+      </section>
+      <div class="bj-side"><div class="bj-side-head"><span>庄家</span><strong id="dealerTotal">?</strong></div><div class="bj-cards" id="dealerCards"></div></div>
+      <div class="bj-side"><div class="bj-side-head"><span>你</span><strong id="playerTotal">0</strong></div><div class="bj-cards" id="playerCards"></div></div>
+      <div class="bj-info"><div><small>这一注</small><b id="bjStake">0</b></div><div><small>结果</small><b id="bjResult">—</b></div></div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="bjDeal" type="button">发牌</button>
+          <button class="btn cyan" id="bjHit" type="button" hidden>要牌</button>
+          <button class="btn gold" id="bjStand" type="button" hidden>停牌</button>
+          <button class="btn red" id="bjDouble" type="button" hidden>双倍</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-bac" hidden>
+      <section class="brand">
+        <h1>百家乐</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="bac" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-bac">选边下注，然后开牌</div>
+      </section>
+      <div class="arena">
+        <div class="choice-row" id="bacChoices">
+          <button class="chip" data-bac="player" type="button">闲</button>
+          <button class="chip" data-bac="banker" type="button">庄</button>
+          <button class="chip" data-bac="tie" type="button">和</button>
+        </div>
+        <div class="bac-grid">
+          <div class="bj-side"><div class="bj-side-head"><span>闲</span><strong id="bacP">-</strong></div><div class="bj-cards" id="bacPlayer"></div></div>
+          <div class="bj-side"><div class="bj-side-head"><span>庄</span><strong id="bacB">-</strong></div><div class="bj-cards" id="bacBanker"></div></div>
+        </div>
+        <div class="meta">押：<strong id="bacSide">未选</strong> · 结果：<strong id="bacResult">—</strong></div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="bacDeal" type="button">开牌</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-crash" hidden>
+      <section class="brand">
+        <h1>炸火箭</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="crash" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-crash">押好注，起飞</div>
+      </section>
+      <div class="arena">
+        <div class="crash-stage" id="crashStage">
+          <div class="crash-sky">
+            <svg class="crash-trail" id="crashTrail" viewBox="0 0 400 180" preserveAspectRatio="none" aria-hidden="true">
+              <path id="crashTrailGlow" class="trail-glow" d="" fill="none"/>
+              <path id="crashTrailPath" class="trail-core" d="" fill="none"/>
+            </svg>
+            <div class="crash-rocket" id="crashRocket"><span class="rocket-flame" aria-hidden="true"></span><span class="rocket-body">🚀</span></div>
+            <div class="crash-boom" id="crashBoom" hidden>💥</div>
+          </div>
+          <div class="big-mult" id="crashMult">1.00x</div>
+        </div>
+        <div class="meta">可收 <strong id="crashPay">0</strong></div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="crashStart" type="button">起飞</button>
+          <button class="btn cyan" id="crashCash" type="button" hidden>收下</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-penguin" hidden>
+      <section class="brand">
+        <h1>企鹅过冰</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="penguin" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-penguin">押好注，让企鹅上路</div>
+      </section>
+      <div class="arena">
+        <div class="peng-track" id="pengTrack">
+          <div class="penguin" id="pengFace">🐧</div>
+          <div class="ice-row" id="iceRow"></div>
+        </div>
+        <div class="meta">步数 <strong id="pengStep">0</strong> · 倍率 <strong id="pengMult">—</strong> · 可收 <strong id="pengPay">0</strong></div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="pengStart" type="button">开始</button>
+          <button class="btn cyan" id="pengGo" type="button" hidden>前进</button>
+          <button class="btn gold" id="pengCash" type="button" hidden>收下</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-slots" hidden>
+      <section class="brand">
+        <h1>水果忍者</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="slots" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-slots">押好注，拉一把</div>
+      </section>
+      <div class="arena">
+        <div class="slot-grid" id="slotGrid"></div>
+        <div class="meta">总倍率 <strong id="slotsMult">0x</strong></div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="slotsSpin" type="button">转动</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-roulette" hidden>
+      <section class="brand">
+        <h1>轮盘</h1>
+        <div class="tools">
+          <button class="ghost" data-rules="roulette" type="button">规则</button>
+          <button class="ghost mute-btn" type="button">声音开</button>
+        </div>
+        <div class="banner" id="banner-roulette">选好押法，转轮</div>
+      </section>
+      <div class="arena">
+        <div class="rou-stage">
+          <svg class="rou-face" id="rouFace" viewBox="0 0 200 200" aria-hidden="true"></svg>
+          <div class="rou-pointer" id="rouPointer"><div class="rou-needle"></div></div>
+          <div class="rou-hub"><span id="wheelNum">—</span></div>
+        </div>
+        <div class="choice-row" id="rouChoices">
+          <button class="chip" data-rou="red" type="button">红</button>
+          <button class="chip" data-rou="black" type="button">黑</button>
+          <button class="chip" data-rou="odd" type="button">单</button>
+          <button class="chip" data-rou="even" type="button">双</button>
+          <button class="chip" data-rou="low" type="button">1-18</button>
+          <button class="chip" data-rou="high" type="button">19-36</button>
+          <button class="chip" data-rou="zero" type="button">0</button>
+        </div>
+        <div class="meta">押：<strong id="rouSide">未选</strong> · 开奖：<strong id="rouResult">—</strong></div>
+      </div>
+      <div class="controls">
+        <div class="credit-box"><div class="num credit-num">0</div><div class="subline pending-line"></div></div>
+        <div class="actions">
+          <button class="btn gold" id="rouSpin" type="button">转轮</button>
+          <button class="btn gold refill-btn" type="button" hidden>再领 1000</button>
+        </div>
+        <div class="bet-box"><small>押注 BET</small><div class="bet-row bet-quick"><button class="step bet-q" data-bet-q="quarter" type="button">1/4</button><button class="step bet-q" data-bet-q="half" type="button">1/2</button><button class="step bet-q bet-allin" data-bet-q="allin" type="button">梭哈</button></div><div class="num bet-num">20</div></div>
+      </div>
+    </div>
+  </div>
+  
+
+  <div class="grille"></div>
+</div>
+  </div>
+</div>
+
+
+<dialog class="dlg-keypad" id="dlg-keypad">
+  <div class="keypad-head"><strong>输入 credit</strong><span id="keypadDisplay">0</span></div>
+  <div class="keypad-grid" id="keypadGrid">
+    <button type="button" data-k="1">1</button>
+    <button type="button" data-k="2">2</button>
+    <button type="button" data-k="3">3</button>
+    <button type="button" data-k="4">4</button>
+    <button type="button" data-k="5">5</button>
+    <button type="button" data-k="6">6</button>
+    <button type="button" data-k="7">7</button>
+    <button type="button" data-k="8">8</button>
+    <button type="button" data-k="9">9</button>
+    <button type="button" data-k="half">1/2</button>
+    <button type="button" data-k="0">0</button>
+    <button type="button" data-k="quarter">1/4</button>
+    <button type="button" data-k="allin" class="key-allin">梭哈</button>
+    <button type="button" data-k="back">⌫</button>
+    <button type="button" data-k="ok" class="key-ok">确定</button>
+  </div>
+  <button class="btn cyan" id="btnKeypadClose" type="button">取消</button>
+</dialog>
+<dialog id="dlg-poker"><h2>同花顺</h2><ol><li>54 张含大小王；任意一对都赔，返还 1 倍本金</li><li>一对1 / 两对2 / 三条3 / 顺子4 / 同花6 / 葫芦9 / 四条25 / 同花顺50 / 同花大顺100 / 五条200</li><li>A 只作小：A2345 与 2 到 K 的顺子算顺，TJQKA 不算顺；同花的 TJQKA 仍算同花大顺</li><li>比倍最多 4 次；大牌建议直接收</li></ol></dialog>
+<dialog id="dlg-bj"><h2>21点</h2><ol><li>一副 52 张；庄家 &lt;17 必须要</li><li>普通赢总返还 2；黑杰克按 2:1，总返还 3</li><li>你的黑杰克压过庄家黑杰克；平局退注</li><li>可双倍；不分牌</li></ol></dialog>
+<dialog id="dlg-bac"><h2>百家乐</h2><ol><li>双方各两张，不补牌，点数比大小（模 10）</li><li>闲或庄赢，总返还 2；押和总返还 8</li><li>押闲或庄时开和算输，不退注</li></ol></dialog>
+<dialog id="dlg-crash"><h2>炸火箭</h2><ol><li>15% 直接炸在 1.00</li><li>其余爆点为 1/r，最低 1.001，封顶 1000</li><li>期望上限约 85%</li><li>收手后，若本局爆点能到 20 倍或以上，火箭继续飞到爆炸；若到不了 20 倍，火箭不炸，只说明本来能跑到的最大值。收手金额按收手时的倍数结算。</li></ol></dialog>
+<dialog id="dlg-penguin"><h2>企鹅过冰</h2><ol><li>五步失败率按推测为 10% / 15% / 20% / 25% / 30%</li><li>倍数 = 1 / 累计存活，约 1.111 / 1.307 / 1.634 / 2.179 / 3.112</li><li>第一步落水则下一把第一步算过；可中途收下</li></ol></dialog>
+<dialog id="dlg-slots"><h2>水果忍者</h2><ol><li>3×3，四个符号等概率</li><li>八条线各 ×2，菱形 ×5，X ×20，全盘 ×59，可叠加</li><li>符号系数：🍒1.75 / 🍋1.25 / 🍇0.75 / 🍉0.25</li></ol></dialog>
+<dialog id="dlg-roulette"><h2>轮盘</h2><ol><li>欧式单零 0–36，均匀</li><li>红黑单双大小：赢了总返还 2；开 0 算输</li><li>押 0 赢了总返还 36；返还率约 97.30%</li></ol></dialog>
+<dialog id="dlg-admin">
+  <h2>改分后台</h2>
+  <p class="admin-cur">当前分数 <strong id="adminCur">0</strong> · 最高 <strong id="adminBest">0</strong></p>
+  <label class="admin-label">设为<input id="adminVal" type="number" min="0" step="100" value="1000"></label>
+  <div class="admin-row">
+    <button class="btn gold" type="button" data-admin-delta="-1000">−1000</button>
+    <button class="btn gold" type="button" data-admin-delta="-100">−100</button>
+    <button class="btn gold" type="button" data-admin-delta="100">+100</button>
+    <button class="btn gold" type="button" data-admin-delta="1000">+1000</button>
+    <button class="btn cyan" type="button" data-admin-delta="10000">+1万</button>
+  </div>
+  <div class="admin-row">
+    <button class="btn gold" id="adminApply" type="button">写入分数</button>
+    <button class="btn red" id="adminSyncBest" type="button">同步最高</button>
+  </div>
+  <p class="admin-hint">快捷键 <kbd>`</kbd> 打开 · 三击分数区也可</p>
+</dialog>
+<dialog id="dlg-achievements" class="dlg-achievements">
+  <div class="ach-head">
+    <h2>成就柜</h2>
+    <p class="ach-progress">已解锁 <strong id="achCount">0</strong> / <span id="achTotal">0</span> · 点数 <strong id="achPoints">0</strong></p>
+  </div>
+  <div class="ach-list" id="achList"></div>
+</dialog>
+<dialog id="dlg-buy-confirm" class="dlg-buy-confirm">
+  <p id="buyConfirmText">是否购买？</p>
+  <div class="buy-confirm-actions">
+    <button class="btn cyan" id="buyConfirmYes" type="button">购买</button>
+    <button class="btn gold" id="buyConfirmNo" type="button">取消</button>
+  </div>
+</dialog>
+
+
+
+        <dialog id="dlg-backpack" class="dlg-backpack">
+  <div class="shop-head"><h2>背包</h2><p class="admin-hint">双击道具即可使用 · 被动道具在结算时触发</p></div>
+  <div class="backpack-list" id="backpackList"></div>
+  <div class="shop-actions"><button class="btn cyan" id="btnBackpackClose" type="button">关闭</button></div>
+</dialog>
+
+<script src="js/core.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/gamekit.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/app.js"></script>
+<script src="js/extra-play.js"></script>
+<script src="js/autotest.js"></script>
+</body>
+</html>

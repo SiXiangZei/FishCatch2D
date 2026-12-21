@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <g transform="translate(2 4) rotate(-40 22 22)">
+    <g fill="#ffffff" stroke="#2c2c33" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- thumb -->
+      <ellipse cx="31.6" cy="24.2" rx="4.1" ry="5.2" transform="rotate(38 31.6 24.2)"/>
+      <!-- palm -->
+      <ellipse cx="22.2" cy="25.6" rx="9.2" ry="8.2"/>
+      <!-- fingers, short and fat -->
+      <rect x="13.3" y="12.2" width="6.2" height="13.2" rx="3.1"/>
+      <rect x="19.0" y="9.6" width="6.4" height="15.4" rx="3.2"/>
+      <rect x="24.8" y="11.4" width="6.2" height="13.6" rx="3.1"/>
+      <rect x="29.6" y="15.2" width="5.6" height="10.2" rx="2.8"/>
+      <!-- cuff -->
+      <rect x="13.6" y="31.2" width="18.4" height="7.2" rx="2.6" fill="#f3f3f5"/>
+    </g>
+    <!-- cover internal seams -->
+    <g fill="#ffffff" stroke="none">
+      <ellipse cx="31.6" cy="24.2" rx="3.0" ry="4.1" transform="rotate(38 31.6 24.2)"/>
+      <ellipse cx="22.2" cy="25.4" rx="8.0" ry="7.0"/>
+      <rect x="14.4" y="13.3" width="4.0" height="12.4" rx="2.0"/>
+      <rect x="20.1" y="10.7" width="4.2" height="14.6" rx="2.1"/>
+      <rect x="25.9" y="12.5" width="4.0" height="12.8" rx="2.0"/>
+      <rect x="30.5" y="16.3" width="3.7" height="9.4" rx="1.85"/>
+    </g>
+    <rect x="14.8" y="32.2" width="16.0" height="5.2" rx="1.6" fill="#f3f3f5"/>
+    <circle cx="22.8" cy="34.8" r="1.25" fill="#2c2c33"/>
+    <g fill="none" stroke="#d0d0d6" stroke-width="1.15" stroke-linecap="round">
+      <path d="M17.2 22.2 V24.4"/>
+      <path d="M22.2 21.4 V24.2"/>
+      <path d="M27.2 22.2 V24.4"/>
+    </g>
+  </g>
+</svg>
